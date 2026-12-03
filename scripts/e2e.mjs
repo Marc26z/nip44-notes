@@ -247,6 +247,10 @@ async function main() {
 
   click(byId(s1.window, "new-note-btn"));
   await waitFor("editor", () => !byId(s1.window, "editor").hidden);
+  assert(
+    byId(s1.window, "note-body").getAttribute("wrap") === "soft",
+    "note body softly wraps text on narrow screens",
+  );
   fire(byId(s1.window, "note-title"), "input", "Shopping list");
   fire(byId(s1.window, "note-body"), "input", NOTE_BODY);
   await waitFor("autosave", () => !byId(s1.window, "word-count").textContent.startsWith("0"));

@@ -1140,6 +1140,15 @@ main {
   overflow: hidden;
 }
 
+.note-body,
+.note-highlights {
+  min-width: 0;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .note-highlights {
   position: absolute;
   inset: 0;
@@ -1151,8 +1160,6 @@ main {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.72;
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
   tab-size: 2;
 }
 
@@ -1182,6 +1189,7 @@ main {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.72;
+  overflow-x: hidden;
   resize: none;
   scrollbar-width: none;
   tab-size: 2;
