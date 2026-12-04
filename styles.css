@@ -646,6 +646,7 @@ main {
   align-items: center;
   gap: 12px;
   width: 100%;
+  min-width: 0;
   padding: 10px calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
   border: 0;
   border-bottom: 1px solid var(--border);
@@ -1792,7 +1793,7 @@ main {
 
 @media (max-width: 860px) {
   .notes-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .list-pane {

@@ -251,6 +251,11 @@ async function main() {
     byId(s1.window, "note-body").getAttribute("wrap") === "soft",
     "note body softly wraps text on narrow screens",
   );
+  assert(
+    JSON.stringify([...s1.window.document.querySelectorAll(".editor-tabs .tab")].map((tab) => tab.id)) ===
+      JSON.stringify(["tab-preview", "tab-edit"]),
+    "Preview is the left tab and Write is the right tab",
+  );
   fire(byId(s1.window, "note-title"), "input", "Shopping list");
   fire(byId(s1.window, "note-body"), "input", NOTE_BODY);
   await waitFor("autosave", () => !byId(s1.window, "word-count").textContent.startsWith("0"));
